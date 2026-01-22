@@ -1,0 +1,14 @@
+{
+  "name": "upbase-vn",
+  "version": "1.0.0",
+  "description": "UpBase.vn - Tech-Driven eCommerce Enabler",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
