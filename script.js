@@ -47,21 +47,48 @@ if (pricingToggle) {
     });
 }
 
-// Navbar Scroll Effect
-let lastScroll = 0;
+// Navbar Dynamic Background Based on Section
 const navbar = document.querySelector('.navbar');
+const sections = document.querySelectorAll('section[data-section-theme], footer[data-section-theme]');
 
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
+function updateNavbarTheme() {
+    const scrollPosition = window.pageYOffset + navbar.offsetHeight + 100;
     
-    if (currentScroll > 100) {
-        navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+    let currentTheme = 'light'; // Default to light
+    
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionBottom = sectionTop + section.offsetHeight;
+        const theme = section.getAttribute('data-section-theme');
+        
+        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+            currentTheme = theme;
+        }
+    });
+    
+    // Update navbar classes
+    if (currentTheme === 'dark') {
+        navbar.classList.add('dark-theme');
+    } else {
+        navbar.classList.remove('dark-theme');
+    }
+    
+    // Update shadow on scroll
+    if (window.pageYOffset > 100) {
+        navbar.style.boxShadow = currentTheme === 'dark' 
+            ? '0 4px 6px -1px rgba(0, 0, 0, 0.3)' 
+            : '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
     } else {
         navbar.style.boxShadow = 'none';
     }
-    
-    lastScroll = currentScroll;
-});
+}
+
+// Update on scroll
+window.addEventListener('scroll', updateNavbarTheme);
+// Update on load
+window.addEventListener('load', updateNavbarTheme);
+// Update on resize
+window.addEventListener('resize', updateNavbarTheme);
 
 // Intersection Observer for Animations
 const observerOptions = {
